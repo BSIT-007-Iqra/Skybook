@@ -11,9 +11,9 @@ provider "aws" {
   region = "us-east-1"
 }
 
-variable "github_repo" {
+variable "github_sub_prefix" {
   type    = string
-  default = "BSIT-007-Iqra/Skybook"
+  default = "repo:BSIT-007-Iqra@108350664/Skybook@1482070622"
 }
 
 resource "aws_ecr_repository" "skybook" {
@@ -48,7 +48,7 @@ data "aws_iam_policy_document" "github_assume" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+      values   = ["repo:${var.github_sub_prefix}:ref:refs/heads/main"]
     }
   }
 }
